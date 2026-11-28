@@ -27,6 +27,11 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #define SPLIT_WATCHDOG_ENABLE
 #define SPLIT_WATCHDOG_TIMEOUT 3000
 
+// Bootmagic reads matrix row 0. A half running as "right" stores its matrix at
+// rows 4-7, so point the right-hand check at row 4 to keep the local key working.
+#define BOOTMAGIC_ROW_RIGHT 4
+#define BOOTMAGIC_COLUMN_RIGHT 0
+
 #define DEBOUNCE 1
 #define USB_POLLING_INTERVAL_MS 1
 
