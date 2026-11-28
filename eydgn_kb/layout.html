@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>eydgn_kb — current layout</title>
+<style>
+  :root {
+    --bg: #0f1117;
+    --panel: #171a23;
+    --panel2: #1d2130;
+    --line: #2b3245;
+    --text: #e6e9f2;
+    --muted: #8b93a7;
+    --accent: #7aa2ff;
+    --alpha: #262c3b;
+    --mod: #3a2f55;
+    --mod-edge: #8b72d9;
+    --layer: #4a3320;
+    --layer-edge: #e0a15a;
+    --num: #173a3a;
+    --num-edge: #4fc1b0;
+    --sym: #3b2130;
+    --sym-edge: #e07a9f;
+    --fn: #1d3150;
+    --fn-edge: #6ea8ff;
+    --nav: #23361f;
+    --nav-edge: #86c46b;
+    --none: #14171f;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: radial-gradient(1200px 700px at 50% -10%, #1b2336 0%, var(--bg) 55%);
+    color: var(--text);
+    font: 15px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    min-height: 100vh;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 28px 20px 60px; }
+  header { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; justify-content: space-between; margin-bottom: 22px; }
+  h1 { margin: 0; font-size: 26px; letter-spacing: -0.02em; }
+  h1 span { color: var(--accent); }
+  .sub { color: var(--muted); margin-top: 3px; font-size: 13px; }
+  .config {
+    display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end;
+  }
+  .pill {
+    border: 1px solid var(--line); background: var(--panel);
+    padding: 5px 10px; border-radius: 999px; font-size: 12px; color: var(--muted);
+    white-space: nowrap;
+  }
+  .pill b { color: var(--text); font-weight: 600; }
+
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 18px 0 12px; }
+  .tab {
+    appearance: none; border: 1px solid var(--line); background: var(--panel);
+    color: var(--muted); padding: 9px 14px; border-radius: 10px; cursor: pointer;
+    font: inherit; font-weight: 600; font-size: 13px; transition: .15s ease;
+  }
+  .tab:hover { border-color: #46506a; color: var(--text); }
+  .tab.active { background: #24304a; border-color: var(--accent); color: #fff; }
+  .tab small { display: block; font-weight: 500; font-size: 10px; color: inherit; opacity: .75; }
+
+  .board-card {
+    background: linear-gradient(180deg, #191d28, #12151d);
+    border: 1px solid var(--line); border-radius: 18px; padding: 22px 18px 18px;
+    box-shadow: 0 20px 60px rgba(0,0,0,.28);
+  }
+  .board-meta { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; margin-bottom: 16px; }
+  .layer-title { font-size: 18px; font-weight: 700; margin: 0; }
+  .layer-title span { color: var(--muted); font-weight: 500; font-size: 13px; margin-left: 8px; }
+  .held { color: var(--muted); font-size: 12px; text-align: right; }
+  .held b { color: var(--layer-edge); }
+
+  .board {
+    display: grid; grid-template-columns: 1fr 44px 1fr; gap: 10px; align-items: center;
+    overflow-x: auto; padding-bottom: 4px;
+  }
+  .half { display: grid; grid-template-columns: repeat(5, minmax(50px, 1fr)); gap: 7px; }
+  .half.left { justify-self: end; }
+  .half.right { justify-self: start; }
+  .thumb-row { grid-column: 1 / -1; display: flex; gap: 7px; margin-top: 10px; }
+  .half.left .thumb-row { justify-content: center; padding-right: 26px; }
+  .half.right .thumb-row { justify-content: center; padding-left: 26px; }
+  .thumb-row .key { width: 58px; flex: 0 0 58px; }
+
+  .divider {
+    align-self: stretch; display: flex; flex-direction: column; align-items: center;
+    justify-content: center; gap: 6px; color: #3d465c; font-size: 10px;
+  }
+  .divider .wire { width: 1px; flex: 1; background: linear-gradient(transparent, #30384c, transparent); }
+  .divider .dot { width: 1px; height: 1px; }
+
+  .key {
+    position: relative; min-height: 52px; border-radius: 9px;
+    background: var(--alpha); border: 1px solid #30384a; color: var(--text);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 7px 4px 6px; user-select: none; transition: transform .08s ease, border-color .15s ease;
+  }
+  .key .main { font-size: 15px; font-weight: 650; line-height: 1.1; letter-spacing: .01em; }
+  .key .sub { font-size: 9px; color: var(--muted); line-height: 1.15; margin-top: 3px; text-align: center; }
+  .key .corner { position: absolute; top: 4px; right: 5px; font-size: 8.5px; font-weight: 700; color: var(--muted); opacity: .9; }
+  .key .corner.left { right: auto; left: 5px; }
+  .key.mod { background: var(--mod); border-color: #4b3d6e; }
+  .key.mod .corner { color: var(--mod-edge); }
+  .key.layer { background: var(--layer); border-color: #5c4129; }
+  .key.layer .corner { color: var(--layer-edge); }
+  .key.num { background: var(--num); border-color: #24514f; }
+  .key.num .corner { color: var(--num-edge); }
+  .key.sym { background: var(--sym); border-color: #5a3044; }
+  .key.sym .corner { color: var(--sym-edge); }
+  .key.fn { background: var(--fn); border-color: #2e4a74; }
+  .key.fn .corner { color: var(--fn-edge); }
+  .key.nav { background: var(--nav); border-color: #33512b; }
+  .key.nav .corner { color: var(--nav-edge); }
+  .key.none { background: var(--none); border-color: #1c202b; }
+  .key.none .main { color: #323949; font-weight: 500; }
+  .key.none .sub { color: #2e3545; }
+  .key.held { outline: 2px solid var(--layer-edge); outline-offset: 2px; box-shadow: 0 0 24px rgba(224,161,90,.22); }
+  .key:hover { transform: translateY(-1px); border-color: #5b6787; }
+
+  .legend {
+    display: flex; gap: 14px; flex-wrap: wrap; margin-top: 18px; padding-top: 14px;
+    border-top: 1px solid var(--line); color: var(--muted); font-size: 11.5px;
+  }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .swatch { width: 11px; height: 11px; border-radius: 3px; border: 1px solid #3a4257; display: inline-block; }
+  .swatch.mod { background: var(--mod); border-color: var(--mod-edge); }
+  .swatch.layer { background: var(--layer); border-color: var(--layer-edge); }
+  .swatch.num { background: var(--num); border-color: var(--num-edge); }
+  .swatch.sym { background: var(--sym); border-color: var(--sym-edge); }
+  .swatch.fn { background: var(--fn); border-color: var(--fn-edge); }
+  .swatch.nav { background: var(--nav); border-color: var(--nav-edge); }
+  .swatch.none { background: var(--none); border-color: #252b38; }
+
+  .notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 16px; }
+  .note { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 13px 15px; }
+  .note h2 { margin: 0 0 5px; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+  .note p { margin: 0; font-size: 12.5px; color: #c2c8d8; }
+  .note code { background: #0d1017; border: 1px solid #252c3b; border-radius: 4px; padding: 1px 4px; font-size: 11px; }
+  footer { margin-top: 22px; color: #596174; font-size: 11.5px; text-align: center; }
+  @media (max-width: 720px) {
+    .board { grid-template-columns: 1fr; }
+    .divider { display: none; }
+    .half.left, .half.right { justify-self: stretch; }
+    .thumb-row .key { flex: 1; width: auto; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>eydgn_kb <span>— current layout</span></h1>
+      <div class="sub">36-key Dvorak split · Pro Micro · I2C · right half master</div>
+    </div>
+    <div class="config">
+      <span class="pill">tapping <b>200ms</b></span>
+      <span class="pill">flow tap <b>150ms</b></span>
+      <span class="pill">speculative hold <b>on</b></span>
+      <span class="pill">chordal hold <b>on</b></span>
+    </div>
+  </header>
+
+  <div class="tabs" id="tabs"></div>
+
+  <section class="board-card">
+    <div class="board-meta">
+      <h2 class="layer-title" id="title"></h2>
+      <div class="held" id="held"></div>
+    </div>
+    <div class="board">
+      <div class="half left" id="left"></div>
+      <div class="divider"><div class="wire"></div><div>split</div><div class="wire"></div></div>
+      <div class="half right" id="right"></div>
+    </div>
+    <div class="legend">
+      <span><i class="swatch mod"></i> mod-tap</span>
+      <span><i class="swatch layer"></i> layer tap / hold</span>
+      <span><i class="swatch nav"></i> nav</span>
+      <span><i class="swatch num"></i> numbers</span>
+      <span><i class="swatch sym"></i> symbols</span>
+      <span><i class="swatch fn"></i> F keys</span>
+      <span><i class="swatch none"></i> inactive</span>
+    </div>
+  </section>
+
+  <div class="notes">
+    <div class="note">
+      <h2>Mod-taps</h2>
+      <p>Left: <code>A</code> GUI, <code>O</code> Alt, <code>E</code> Shift, <code>U</code> Ctrl.
+         Right: <code>H</code> Ctrl, <code>T</code> Shift, <code>N</code> Alt, <code>S</code> GUI.</p>
+    </div>
+    <div class="note">
+      <h2>Layer holds</h2>
+      <p><code>Esc</code> → Num, <code>Space</code> → Nav, <code>Tab</code> → Fn, right <code>Del</code> → Sym.</p>
+    </div>
+    <div class="note">
+      <h2>Repeat / tap behavior</h2>
+      <p>Space and Tab auto-repeat at 200ms. Home-row mods do not auto-repeat. Retro tap is on for Esc/Space/Tab.</p>
+    </div>
+    <div class="note">
+      <h2>Temporary</h2>
+      <p><code>DT↓</code>, <code>DT?</code>, <code>DT↑</code> on Fn layer left top row adjust the global tapping term.</p>
+    </div>
+  </div>
+
+  <footer>Generated from <code>keyboard/eydgn_kb/keymaps/eydgn/keymap.c</code> · commit 8d82140</footer>
+</div>
+
+<script>
+const K = (main, sub = "", type = "alpha", corner = "") => ({ main, sub, type, corner });
+const N = () => K("", "", "none");
+
+const layers = [
+  {
+    id: "base", label: "Base", hint: "default", held: "",
+    keys: [
+      K(";", "", "alpha"), K(",", "", "alpha"), K(".", "", "alpha"), K("P", "", "alpha"), K("Y", "", "alpha"),
+      K("F", "", "alpha"), K("G", "", "alpha"), K("C", "", "alpha"), K("R", "", "alpha"), K("L", "", "alpha"),
+      K("A", "GUI", "mod", "G"), K("O", "Alt", "mod", "A"), K("E", "Shift", "mod", "S"), K("U", "Ctrl", "mod", "C"), K("I", "", "alpha"),
+      K("D", "", "alpha"), K("H", "Ctrl", "mod", "C"), K("T", "Shift", "mod", "S"), K("N", "Alt", "mod", "A"), K("S", "GUI", "mod", "G"),
+      K("'", "", "alpha"), K("Q", "", "alpha"), K("J", "", "alpha"), K("K", "", "alpha"), K("X", "", "alpha"),
+      K("B", "", "alpha"), K("M", "", "alpha"), K("W", "", "alpha"), K("V", "", "alpha"), K("Z", "", "alpha"),
+      K("Esc", "hold → Num", "layer", "2"), K("Space", "hold → Nav", "layer", "1"), K("Tab", "hold → Fn", "layer", "4"),
+      K("Bspc", "", "alpha"), K("Ent", "", "alpha"), K("Del", "hold → Sym", "layer", "3")
+    ]
+  },
+  {
+    id: "nav", label: "Nav", hint: "hold Space", held: "Space (left middle thumb)",
+    keys: [
+      K("Undo", "", "nav"), K("Cut", "", "nav"), K("Paste", "", "nav"), K("Copy", "", "nav"), N(),
+      N(), K("Caps", "word", "nav"), N(), N(), N(),
+      K("GUI", "", "mod"), K("Alt", "", "mod"), K("Shift", "", "mod"), K("Ctrl", "", "mod"), N(),
+      N(), K("←", "", "nav"), K("↓", "", "nav"), K("↑", "", "nav"), K("→", "", "nav"),
+      N(), N(), N(), K("Rep", "repeat", "nav"), N(),
+      N(), K("Home", "", "nav"), K("PgDn", "", "nav"), K("PgUp", "", "nav"), K("End", "", "nav"),
+      N(), N(), N(),
+      K("Ctrl←", "word", "nav"), K("Ctrl→", "word", "nav"), K("Del", "", "nav")
+    ]
+  },
+  {
+    id: "num", label: "Num", hint: "hold Esc", held: "Esc (left outer thumb)",
+    keys: [
+      N(), N(), N(), N(), N(),
+      N(), K("4", "", "num"), K("5", "", "num"), K("6", "", "num"), K("0", "", "num"),
+      K("GUI", "", "mod"), K("Alt", "", "mod"), K("Shift", "", "mod"), K("Ctrl", "", "mod"), N(),
+      N(), K("1", "", "num"), K("2", "", "num"), K("3", "", "num"), K("0", "", "num"),
+      N(), N(), N(), N(), N(),
+      N(), K("7", "", "num"), K("8", "", "num"), K("9", "", "num"), K("0", "", "num"),
+      N(), N(), N(),
+      K("Bspc", "", "num"), K("Space", "", "num"), K("Del", "", "num")
+    ]
+  },
+  {
+    id: "sym", label: "Sym", hint: "hold right Del", held: "Del (right outer thumb, MO)",
+    keys: [
+      K("%", "", "sym"), K("[", "", "sym"), K("{", "", "sym"), K("(", "", "sym"), K("<", "", "sym"),
+      K(">", "", "sym"), K(")", "", "sym"), K("}", "", "sym"), K("]", "", "sym"), K("^", "", "sym"),
+      K("*", "", "sym"), K("/", "", "sym"), K("+", "", "sym"), K("-", "", "sym"), N(),
+      K(":", "", "sym"), K("=", "", "sym"), K("&", "", "sym"), K("!", "", "sym"), K("|", "", "sym"),
+      K("@", "", "sym"), K("\\", "", "sym"), K("#", "", "sym"), K("_", "", "sym"), N(),
+      N(), K("$", "", "sym"), K("~", "", "sym"), K("?", "", "sym"), K("`", "", "sym"),
+      K("Del", "", "sym"), K("Space", "", "sym"), K("Bspc", "", "sym"),
+      N(), N(), N()
+    ]
+  },
+  {
+    id: "fn", label: "Fn", hint: "hold Tab", held: "Tab (left inner thumb)",
+    keys: [
+      K("DT↓", "term −5", "fn"), K("DT?", "print", "fn"), K("DT↑", "term +5", "fn"), N(), N(),
+      K("F1", "", "fn"), K("F2", "", "fn"), K("F3", "", "fn"), K("F4", "", "fn"), N(),
+      K("GUI", "", "mod"), K("Alt", "", "mod"), K("Shift", "", "mod"), K("Ctrl", "", "mod"), N(),
+      K("F5", "", "fn"), K("F6", "", "fn"), K("F7", "", "fn"), K("F8", "", "fn"), N(),
+      N(), N(), N(), N(), N(),
+      K("F9", "", "fn"), K("F10", "", "fn"), K("F11", "", "fn"), K("F12", "", "fn"), N(),
+      N(), N(), N(),
+      N(), N(), N()
+    ]
+  }
+];
+
+const leftGrid = [0,1,2,3,4,10,11,12,13,14,20,21,22,23,24];
+const rightGrid = [5,6,7,8,9,15,16,17,18,19,25,26,27,28,29];
+const leftThumb = [30,31,32];
+const rightThumb = [33,34,35];
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function keyHTML(k, held) {
+  if (!k || k.type === "none") {
+    return `<div class="key none"><span class="main">·</span></div>`;
+  }
+  const corner = k.corner ? `<span class="corner">${esc(k.corner)}</span>` : "";
+  const sub = k.sub ? `<span class="sub">${esc(k.sub)}</span>` : "";
+  return `<div class="key ${k.type}${held ? " held" : ""}">${corner}<span class="main">${esc(k.main)}</span>${sub}</div>`;
+}
+
+function renderLayer(layer, activeHeld) {
+  const left = document.getElementById("left");
+  const right = document.getElementById("right");
+  const heldIndex = (() => {
+    if (layer.id === "nav") return 31;
+    if (layer.id === "num") return 30;
+    if (layer.id === "sym") return 35;
+    if (layer.id === "fn") return 32;
+    return -1;
+  })();
+
+  left.innerHTML = leftGrid.map(i => keyHTML(layer.keys[i], activeHeld && i === heldIndex)).join("") +
+    `<div class="thumb-row">${leftThumb.map(i => keyHTML(layer.keys[i], activeHeld && i === heldIndex)).join("")}</div>`;
+
+  right.innerHTML = rightGrid.map(i => keyHTML(layer.keys[i], activeHeld && i === heldIndex)).join("") +
+    `<div class="thumb-row">${rightThumb.map(i => keyHTML(layer.keys[i], activeHeld && i === heldIndex)).join("")}</div>`;
+
+  document.getElementById("title").innerHTML = `${esc(layer.label)} <span>${esc(layer.hint)}</span>`;
+  document.getElementById("held").innerHTML = layer.held ? `active while holding <b>${esc(layer.held)}</b>` : "base layer";
+}
+
+const tabs = document.getElementById("tabs");
+layers.forEach((layer, i) => {
+  const b = document.createElement("button");
+  b.className = "tab" + (i === 0 ? " active" : "");
+  b.innerHTML = `${esc(layer.label)}<small>${esc(layer.hint)}</small>`;
+  b.onclick = () => {
+    document.querySelectorAll(".tab").forEach(x => x.classList.remove("active"));
+    b.classList.add("active");
+    renderLayer(layer, true);
+  };
+  tabs.appendChild(b);
+});
+
+renderLayer(layers[0], false);
+</script>
+</body>
+</html>
