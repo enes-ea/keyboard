@@ -37,6 +37,3 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #define SPECULATIVE_HOLD_FLOW_TERM 200
 #define SPECULATIVE_HOLD_ONE_KEY
 #define CAPS_WORD_INVERT_ON_SHIFT
-
-// Temporary tuning keys DT_UP / DT_DOWN / DT_PRNT are on the Fn layer.
-// Enabled via keyboard.json -> features.dynamic_tapping_term.

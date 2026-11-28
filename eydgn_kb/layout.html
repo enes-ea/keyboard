@@ -204,8 +204,8 @@
       <p>Audio sits on the left bottom row, same hand as the Tab hold. Hold Tab past 200ms before pressing. Media on right thumbs.</p>
     </div>
     <div class="note">
-      <h2>Temporary</h2>
-      <p><code>DT↓</code>, <code>DT?</code>, <code>DT↑</code> on Fn layer left top row adjust the global tapping term.</p>
+      <h2>Bootloader</h2>
+      <p><code>Boot</code> on the Fn layer (hold Tab, left top) restarts into the caterina bootloader for flashing. Physical fallback: double-tap the reset pad/button on the Pro Micro.</p>
     </div>
   </div>
 
@@ -246,7 +246,7 @@ const layers = [
   {
     id: "num", label: "Num", hint: "hold Esc", held: "Esc (left outer thumb)",
     keys: [
-      N(), N(), N(), N(), N(),
+      K(",", "", "num"), K(".", "", "num"), N(), N(), N(),
       N(), K("4", "", "num"), K("5", "", "num"), K("6", "", "num"), K("0", "", "num"),
       K("GUI", "", "mod"), K("Alt", "", "mod"), K("Shift", "", "mod"), K("Ctrl", "", "mod"), N(),
       N(), K("1", "", "num"), K("2", "", "num"), K("3", "", "num"), K("0", "", "num"),
@@ -272,7 +272,7 @@ const layers = [
   {
     id: "fn", label: "Fn", hint: "hold Tab", held: "Tab (left inner thumb)",
     keys: [
-      K("DT↓", "term −5", "fn"), K("DT?", "print", "fn"), K("DT↑", "term +5", "fn"), N(), N(),
+      K("Boot", "reset", "fn"), N(), N(), N(), N(),
       N(), K("F1", "", "fn"), K("F2", "", "fn"), K("F3", "", "fn"), K("F4", "", "fn"),
       K("GUI", "", "mod"), K("Alt", "", "mod"), K("Shift", "", "mod"), K("Ctrl", "", "mod"), N(),
       N(), K("F5", "", "fn"), K("F6", "", "fn"), K("F7", "", "fn"), K("F8", "", "fn"),
