@@ -17,17 +17,26 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 #pragma once
 
-#define QUICK_TAP_TERM 0
-#define SPLIT_USB_DETECT
-#define SPLIT_USB_TIMEOUT 2000
-#define EE_HANDS
+// Split: right half is always master. Pro Micro has VBUS detection, so
+// SPLIT_USB_DETECT is not needed. Watchdog recovers the slave on cold boot.
+#define MASTER_RIGHT
+#define SPLIT_WATCHDOG_ENABLE
+#define SPLIT_WATCHDOG_TIMEOUT 3000
 
 #define DEBOUNCE 1
 #define USB_POLLING_INTERVAL_MS 1
 
-#define TAPPING_TERM 160
-// #define TAPPING_TERM_PER_KEY
+#define TAPPING_TERM 200
+#define QUICK_TAP_TERM 200
+#define QUICK_TAP_TERM_PER_KEY
 #define PERMISSIVE_HOLD
-// #define HOLD_ON_OTHER_KEY_PRESS
 #define CHORDAL_HOLD
+#define RETRO_TAPPING_PER_KEY
+#define FLOW_TAP_TERM 150
+#define SPECULATIVE_HOLD
+#define SPECULATIVE_HOLD_FLOW_TERM 200
+#define SPECULATIVE_HOLD_ONE_KEY
 #define CAPS_WORD_INVERT_ON_SHIFT
+
+// Temporary tuning keys DT_UP / DT_DOWN / DT_PRNT are on the Fn layer.
+// Enabled via keyboard.json -> features.dynamic_tapping_term.

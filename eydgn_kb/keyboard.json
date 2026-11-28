@@ -24,7 +24,8 @@
         "grave_esc": false,
         "caps_word": true,
         "repeat_key": true,
-        "chordal_hold": true
+        "chordal_hold": true,
+        "dynamic_tapping_term": true
     },
     "matrix_pins": {
         "cols": ["C6", "D7", "E6", "B4", "B5"],
