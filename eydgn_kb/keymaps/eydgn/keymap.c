@@ -54,6 +54,29 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
 const char chordal_hold_layout[MATRIX_ROWS][MATRIX_COLS] PROGMEM = LAYOUT_split_3x5_3('L', 'L', 'L', 'L', 'L', 'R', 'R', 'R', 'R', 'R', 'L', 'L', 'L', 'L', 'L', 'R', 'R', 'R', 'R', 'R', 'L', 'L', 'L', 'L', 'L', 'R', 'R', 'R', 'R', 'R', 'L', 'L', 'L', 'R', 'R', 'R');
 
+uint16_t get_tapping_term(uint16_t keycode, keyrecord_t *record) {
+    switch (keycode) {
+        // Home-row mods: a little faster than the default.
+        case LGUI_T(KC_A):
+        case LALT_T(KC_O):
+        case LSFT_T(KC_E):
+        case LCTL_T(KC_U):
+        case RCTL_T(KC_H):
+        case RSFT_T(KC_T):
+        case RALT_T(KC_N):
+        case RGUI_T(KC_S):
+            return 175;
+        // Thumb layer keys: only slightly faster.
+        case LT(2, KC_ESC):
+        case LT(1, KC_SPC):
+        case LT(4, KC_TAB):
+        case LT(3, KC_ENT):
+            return 190;
+        default:
+            return 200;
+    }
+}
+
 uint16_t get_quick_tap_term(uint16_t keycode, keyrecord_t *record) {
     switch (keycode) {
         case LT(1, KC_SPC):

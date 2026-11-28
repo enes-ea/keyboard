@@ -36,13 +36,14 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #define USB_POLLING_INTERVAL_MS 1
 
 #define TAPPING_TERM 200
+#define TAPPING_TERM_PER_KEY
 #define QUICK_TAP_TERM 200
 #define QUICK_TAP_TERM_PER_KEY
 #define PERMISSIVE_HOLD
 #define CHORDAL_HOLD
 #define RETRO_TAPPING_PER_KEY
-#define FLOW_TAP_TERM 150
+#define FLOW_TAP_TERM 130
 #define SPECULATIVE_HOLD
-#define SPECULATIVE_HOLD_FLOW_TERM 200
+#define SPECULATIVE_HOLD_FLOW_TERM 170
 #define SPECULATIVE_HOLD_ONE_KEY
 #define CAPS_WORD_INVERT_ON_SHIFT
