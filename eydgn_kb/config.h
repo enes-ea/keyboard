@@ -17,10 +17,9 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 #pragma once
 
-// Split: each half knows left/right from its own EEPROM handedness (EE_HANDS).
-// Master is whichever half has USB (VBUS), so no side is hard-coded.
-// Watchdog recovers the slave on cold boot.
-#define EE_HANDS
+// Split: right half is always master; the left is a plain TRRS slave.
+// Only the right half is connected to USB. Watchdog recovers the slave on cold boot.
+#define MASTER_RIGHT
 #define SPLIT_WATCHDOG_ENABLE
 #define SPLIT_WATCHDOG_TIMEOUT 3000
 

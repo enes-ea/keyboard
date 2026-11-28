@@ -152,7 +152,7 @@
   <header>
     <div>
       <h1>eydgn_kb <span>— current layout</span></h1>
-      <div class="sub">36-key Dvorak split · Pro Micro · I2C · each half self-detects</div>
+      <div class="sub">36-key Dvorak split · Pro Micro · I2C · right half master</div>
     </div>
     <div class="config">
       <span class="pill">tapping <b>200ms</b></span>
@@ -205,7 +205,7 @@
     </div>
     <div class="note">
       <h2>Bootloader</h2>
-      <p><code>Boot</code> on the Fn layer (hold Tab) and on the Sym layer (hold right Enter). Each half can boot itself when it is the USB/master half. Flash with <code>avrdude-split-left</code> or <code>avrdude-split-right</code>; Bootmagic also works by holding <code>;</code> or <code>F</code> while plugging that half.</p>
+      <p><code>Boot</code> on the Fn layer (hold Tab) and on the Sym layer (hold right Enter). Right is master, so its Boot reboots the right directly. To flash the left, use Bootmagic: hold <code>;</code> while plugging the left USB.</p>
     </div>
   </div>
 

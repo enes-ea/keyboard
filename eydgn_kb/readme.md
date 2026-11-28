@@ -1,6 +1,6 @@
 # eydgn_kb
 
-36-key Dvorak split keyboard. Pro Micro controllers, I2C transport. Each half knows its own side from EEPROM (`EE_HANDS`); the half connected to USB is the master.
+36-key Dvorak split keyboard. Pro Micro controllers, I2C transport. The right half is always master; the left is a TRRS slave.
 
 ## Layers
 
@@ -18,30 +18,26 @@ qmk compile -kb eydgn_kb -km eydgn
 
 ## Flashing
 
-Each half needs its handedness written to EEPROM, so use the split targets:
+The hex is identical for both halves. Plain flash, no split target:
 
 ```bash
-# left physical half
-qmk flash -kb eydgn_kb -km eydgn -bl avrdude-split-left
-
-# right physical half
-qmk flash -kb eydgn_kb -km eydgn -bl avrdude-split-right
+qmk flash -kb eydgn_kb -km eydgn
 ```
 
-Plain `qmk flash` (no `-bl`) does not write handedness. Flash each half separately.
+- Regular use: flash the **right** half.
+- Flash the **left** once with the same image after switching from an `EE_HANDS` build, so it no longer depends on EEPROM handedness.
 
-### Enter bootloader without opening the case
+Both halves use `MASTER_RIGHT`, so no handedness EEPROM is involved.
 
-- `Boot` on Fn (hold Tab) or on Sym (hold right Enter). Use the half connected to USB — that half is master and boots itself.
-- **Bootmagic**: hold the top-left key while plugging that half's USB.
-  - Left half: hold `;`
-  - Right half: hold `F`
+### Enter bootloader
 
-Bootmagic no longer wipes EEPROM, so the `EE_HANDS` handedness survives (`bootmagic_reset_eeprom` override in `keymap.c`).
+- Right: `Boot` on Fn (hold left Tab) or on Sym (hold right Enter).
+- Left: **Bootmagic** — hold `;` while plugging the left USB.
+- Bootmagic no longer wipes EEPROM (`bootmagic_reset_eeprom` override in `keymap.c`).
 
 ### Recovery
 
-- Plug one half at a time. Never connect both USB cables at once — both would become master.
-- Solo half works on its own (master); the other half's keys are simply absent.
-- If a half is unresponsive, enter Bootmagic and reflash it with the correct `-bl avrdude-split-left/right`.
+- Only plug the right half's USB. The left is powered over TRRS.
+- Left alone is not a usable keyboard by design (`MASTER_RIGHT`).
+- If a half is unresponsive, enter Bootmagic and reflash it with the same image.
 - Last resort: short `RST` to `GND` on the Pro Micro (double-tap the reset pad/button).
