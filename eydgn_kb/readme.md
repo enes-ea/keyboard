@@ -27,7 +27,7 @@ qmk flash -kb eydgn_kb -km eydgn
 - Regular use: flash the **right** half.
 - Flash the **left** once with the same image after switching from an `EE_HANDS` build, so it no longer depends on EEPROM handedness.
 
-Both halves use `MASTER_RIGHT`, so no handedness EEPROM is involved.
+Both halves use `MASTER_RIGHT`, so no handedness EEPROM is involved. Master detection uses `SPLIT_USB_DETECT` (real USB enumeration, not the 32u4 VBUS pin), which is reliable on both Pro Micros.
 
 ### Enter bootloader
 

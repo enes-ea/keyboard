@@ -18,8 +18,12 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #pragma once
 
 // Split: right half is always master; the left is a plain TRRS slave.
-// Only the right half is connected to USB. Watchdog recovers the slave on cold boot.
+// SPLIT_USB_DETECT uses real USB enumeration instead of the 32u4 VBUS pin,
+// which is unreliable on the left Pro Micro. Watchdog recovers the slave on
+// cold boot.
 #define MASTER_RIGHT
+#define SPLIT_USB_DETECT
+#define SPLIT_USB_TIMEOUT 2000
 #define SPLIT_WATCHDOG_ENABLE
 #define SPLIT_WATCHDOG_TIMEOUT 3000
 
