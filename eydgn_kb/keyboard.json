@@ -1,7 +1,6 @@
 {
     "keyboard_name": "eydgn_kb",
     "manufacturer": "eydgn",
-    "url": "",
     "maintainer": "eydgn",
     "usb": {
         "vid": "0x444D",
