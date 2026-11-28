@@ -193,11 +193,15 @@
     </div>
     <div class="note">
       <h2>Layer holds</h2>
-      <p><code>Esc</code> → Num, <code>Space</code> → Nav, <code>Tab</code> → Fn, right <code>Del</code> → Sym.</p>
+      <p><code>Esc</code> → Num, <code>Space</code> → Nav, <code>Tab</code> → Fn, right <code>Enter</code> → Sym.</p>
     </div>
     <div class="note">
       <h2>Repeat / tap behavior</h2>
-      <p>Space and Tab auto-repeat at 200ms. Home-row mods do not auto-repeat. Retro tap is on for Esc/Space/Tab.</p>
+      <p>Space and Tab auto-repeat at 200ms. Home-row mods do not auto-repeat. Retro tap is on for Esc/Space/Tab/Enter.</p>
+    </div>
+    <div class="note">
+      <h2>Fn audio</h2>
+      <p>Audio sits on the left bottom row, same hand as the Tab hold. Hold Tab past 200ms before pressing. Media on right thumbs.</p>
     </div>
     <div class="note">
       <h2>Temporary</h2>
@@ -205,7 +209,7 @@
     </div>
   </div>
 
-  <footer>Generated from <code>keyboard/eydgn_kb/keymaps/eydgn/keymap.c</code> · commit 8d82140</footer>
+  <footer>Generated from <code>keyboard/eydgn_kb/keymaps/eydgn/keymap.c</code></footer>
 </div>
 
 <script>
@@ -223,7 +227,7 @@ const layers = [
       K("'", "", "alpha"), K("Q", "", "alpha"), K("J", "", "alpha"), K("K", "", "alpha"), K("X", "", "alpha"),
       K("B", "", "alpha"), K("M", "", "alpha"), K("W", "", "alpha"), K("V", "", "alpha"), K("Z", "", "alpha"),
       K("Esc", "hold → Num", "layer", "2"), K("Space", "hold → Nav", "layer", "1"), K("Tab", "hold → Fn", "layer", "4"),
-      K("Bspc", "", "alpha"), K("Ent", "", "alpha"), K("Del", "hold → Sym", "layer", "3")
+      K("Bspc", "", "alpha"), K("Ent", "hold → Sym", "layer", "3"), K("Del", "", "alpha")
     ]
   },
   {
@@ -253,7 +257,7 @@ const layers = [
     ]
   },
   {
-    id: "sym", label: "Sym", hint: "hold right Del", held: "Del (right outer thumb, MO)",
+    id: "sym", label: "Sym", hint: "hold right Enter", held: "Enter (right middle thumb, LT)",
     keys: [
       K("%", "", "sym"), K("[", "", "sym"), K("{", "", "sym"), K("(", "", "sym"), K("<", "", "sym"),
       K(">", "", "sym"), K(")", "", "sym"), K("}", "", "sym"), K("]", "", "sym"), K("^", "", "sym"),
@@ -269,13 +273,13 @@ const layers = [
     id: "fn", label: "Fn", hint: "hold Tab", held: "Tab (left inner thumb)",
     keys: [
       K("DT↓", "term −5", "fn"), K("DT?", "print", "fn"), K("DT↑", "term +5", "fn"), N(), N(),
-      K("F1", "", "fn"), K("F2", "", "fn"), K("F3", "", "fn"), K("F4", "", "fn"), N(),
+      N(), K("F1", "", "fn"), K("F2", "", "fn"), K("F3", "", "fn"), K("F4", "", "fn"),
       K("GUI", "", "mod"), K("Alt", "", "mod"), K("Shift", "", "mod"), K("Ctrl", "", "mod"), N(),
-      K("F5", "", "fn"), K("F6", "", "fn"), K("F7", "", "fn"), K("F8", "", "fn"), N(),
-      N(), N(), N(), N(), N(),
-      K("F9", "", "fn"), K("F10", "", "fn"), K("F11", "", "fn"), K("F12", "", "fn"), N(),
+      N(), K("F5", "", "fn"), K("F6", "", "fn"), K("F7", "", "fn"), K("F8", "", "fn"),
+      K("Mute", "", "fn"), K("Vol−", "", "fn"), K("Vol+", "", "fn"), K("Stop", "", "fn"), N(),
+      N(), K("F9", "", "fn"), K("F10", "", "fn"), K("F11", "", "fn"), K("F12", "", "fn"),
       N(), N(), N(),
-      N(), N(), N()
+      K("Prev", "", "fn"), K("Play", "", "fn"), K("Next", "", "fn")
     ]
   }
 ];
@@ -302,7 +306,7 @@ function renderLayer(layer, activeHeld) {
   const heldIndex = (() => {
     if (layer.id === "nav") return 31;
     if (layer.id === "num") return 30;
-    if (layer.id === "sym") return 35;
+    if (layer.id === "sym") return 34;
     if (layer.id === "fn") return 32;
     return -1;
   })();

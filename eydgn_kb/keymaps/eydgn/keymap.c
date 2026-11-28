@@ -5,7 +5,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         KC_SCLN, KC_COMM, KC_DOT, KC_P, KC_Y, KC_F, KC_G, KC_C, KC_R, KC_L,
         LGUI_T(KC_A), LALT_T(KC_O), LSFT_T(KC_E), LCTL_T(KC_U), KC_I, KC_D, RCTL_T(KC_H), RSFT_T(KC_T), RALT_T(KC_N), RGUI_T(KC_S),
         KC_QUOT, KC_Q, KC_J, KC_K, KC_X, KC_B, KC_M, KC_W, KC_V, KC_Z,
-        LT(2, KC_ESC), LT(1, KC_SPC), LT(4, KC_TAB), KC_BSPC, KC_ENT, MO(3)),
+        LT(2, KC_ESC), LT(1, KC_SPC), LT(4, KC_TAB), KC_BSPC, LT(3, KC_ENT), KC_DEL),
 
     [1] = LAYOUT_split_3x5_3(
         KC_UNDO, KC_CUT, KC_PSTE, KC_COPY, KC_NO, KC_NO, CW_TOGG, KC_NO, KC_NO, KC_NO,
@@ -26,10 +26,10 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         KC_DEL, KC_SPC, KC_BSPC, KC_NO, KC_NO, KC_NO),
 
     [4] = LAYOUT_split_3x5_3(
-        DT_DOWN, DT_PRNT, DT_UP, KC_NO, KC_NO, KC_F1, KC_F2, KC_F3, KC_F4, KC_NO,
-        KC_LGUI, KC_LALT, KC_LSFT, KC_LCTL, KC_NO, KC_F5, KC_F6, KC_F7, KC_F8, KC_NO,
-        KC_NO, KC_NO, KC_NO, KC_NO, KC_NO, KC_F9, KC_F10, KC_F11, KC_F12, KC_NO,
-        KC_NO, KC_NO, KC_NO, KC_NO, KC_NO, KC_NO)
+        DT_DOWN, DT_PRNT, DT_UP, KC_NO, KC_NO, KC_NO, KC_F1, KC_F2, KC_F3, KC_F4,
+        KC_LGUI, KC_LALT, KC_LSFT, KC_LCTL, KC_NO, KC_NO, KC_F5, KC_F6, KC_F7, KC_F8,
+        KC_MUTE, KC_VOLD, KC_VOLU, KC_MSTP, KC_NO, KC_NO, KC_F9, KC_F10, KC_F11, KC_F12,
+        KC_NO, KC_NO, KC_NO, KC_MPRV, KC_MPLY, KC_MNXT)
 };
 
 const char chordal_hold_layout[MATRIX_ROWS][MATRIX_COLS] PROGMEM = LAYOUT_split_3x5_3('L', 'L', 'L', 'L', 'L', 'R', 'R', 'R', 'R', 'R', 'L', 'L', 'L', 'L', 'L', 'R', 'R', 'R', 'R', 'R', 'L', 'L', 'L', 'L', 'L', 'R', 'R', 'R', 'R', 'R', 'L', 'L', 'L', 'R', 'R', 'R');
@@ -44,11 +44,21 @@ uint16_t get_quick_tap_term(uint16_t keycode, keyrecord_t *record) {
     }
 }
 
+bool get_chordal_hold(uint16_t tap_hold_keycode, keyrecord_t *tap_hold_record, uint16_t other_keycode, keyrecord_t *other_record) {
+    // Enter doubles as the Sym layer key. Force hold so same-hand symbol
+    // chords resolve to the layer instead of an Enter tap.
+    if (tap_hold_keycode == LT(3, KC_ENT)) {
+        return true;
+    }
+    return get_chordal_hold_default(tap_hold_record, other_record);
+}
+
 bool get_retro_tapping(uint16_t keycode, keyrecord_t *record) {
     switch (keycode) {
         case LT(2, KC_ESC):
         case LT(1, KC_SPC):
         case LT(4, KC_TAB):
+        case LT(3, KC_ENT):
             return true;
         default:
             return false;
