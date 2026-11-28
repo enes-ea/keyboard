@@ -152,7 +152,7 @@
   <header>
     <div>
       <h1>eydgn_kb <span>— current layout</span></h1>
-      <div class="sub">36-key Dvorak split · Pro Micro · I2C · right half master</div>
+      <div class="sub">36-key Dvorak split · Pro Micro · I2C · each half self-detects</div>
     </div>
     <div class="config">
       <span class="pill">tapping <b>200ms</b></span>
@@ -205,7 +205,7 @@
     </div>
     <div class="note">
       <h2>Bootloader</h2>
-      <p><code>Boot</code> on the Fn layer (hold Tab) — left top or right top. Right is master, so right-hand Boot reboots the right directly; left-hand Boot relays to it. To flash the left half, use Bootmagic: hold <code>;</code> while plugging the left USB.</p>
+      <p><code>Boot</code> on the Fn layer (hold Tab) and on the Sym layer (hold right Enter). Each half can boot itself when it is the USB/master half. Flash with <code>avrdude-split-left</code> or <code>avrdude-split-right</code>; Bootmagic also works by holding <code>;</code> or <code>F</code> while plugging that half.</p>
     </div>
   </div>
 
@@ -264,7 +264,7 @@ const layers = [
       K("*", "", "sym"), K("/", "", "sym"), K("+", "", "sym"), K("-", "", "sym"), N(),
       K(":", "", "sym"), K("=", "", "sym"), K("&", "", "sym"), K("!", "", "sym"), K("|", "", "sym"),
       K("@", "", "sym"), K("\\", "", "sym"), K("#", "", "sym"), K("_", "", "sym"), N(),
-      N(), K("$", "", "sym"), K("~", "", "sym"), K("?", "", "sym"), K("`", "", "sym"),
+      K("Boot", "reset", "fn"), K("$", "", "sym"), K("~", "", "sym"), K("?", "", "sym"), K("`", "", "sym"),
       K("Del", "", "sym"), K("Space", "", "sym"), K("Bspc", "", "sym"),
       N(), N(), N()
     ]

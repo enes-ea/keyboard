@@ -16,6 +16,10 @@
 
 #include QMK_KEYBOARD_H
 
+// Bootmagic normally calls eeconfig_disable(), which wipes the EE_HANDS
+// handedness. Keep the EEPROM intact; only jump to the bootloader.
+void bootmagic_reset_eeprom(void) {}
+
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     [0] = LAYOUT_split_3x5_3(
         KC_SCLN, KC_COMM, KC_DOT, KC_P, KC_Y, KC_F, KC_G, KC_C, KC_R, KC_L,
@@ -38,7 +42,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     [3] = LAYOUT_split_3x5_3(
         KC_PERC, KC_LBRC, KC_LCBR, KC_LPRN, KC_LABK, KC_RABK, KC_RPRN, KC_RCBR, KC_RBRC, KC_CIRC,
         KC_ASTR, KC_SLSH, KC_PLUS, KC_MINS, KC_NO, KC_COLN, KC_EQL, KC_AMPR, KC_EXLM, KC_PIPE,
-        KC_AT, KC_BSLS, KC_HASH, KC_UNDS, KC_NO, KC_NO, KC_DLR, KC_TILD, KC_QUES, KC_GRV,
+        KC_AT, KC_BSLS, KC_HASH, KC_UNDS, KC_NO, QK_BOOT, KC_DLR, KC_TILD, KC_QUES, KC_GRV,
         KC_DEL, KC_SPC, KC_BSPC, KC_NO, KC_NO, KC_NO),
 
     [4] = LAYOUT_split_3x5_3(

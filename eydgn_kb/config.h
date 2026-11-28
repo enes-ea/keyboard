@@ -17,9 +17,10 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 #pragma once
 
-// Split: right half is always master. Pro Micro has VBUS detection, so
-// SPLIT_USB_DETECT is not needed. Watchdog recovers the slave on cold boot.
-#define MASTER_RIGHT
+// Split: each half knows left/right from its own EEPROM handedness (EE_HANDS).
+// Master is whichever half has USB (VBUS), so no side is hard-coded.
+// Watchdog recovers the slave on cold boot.
+#define EE_HANDS
 #define SPLIT_WATCHDOG_ENABLE
 #define SPLIT_WATCHDOG_TIMEOUT 3000
 
