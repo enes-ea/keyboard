@@ -205,7 +205,7 @@
     </div>
     <div class="note">
       <h2>Bootloader</h2>
-      <p><code>Boot</code> on the Fn layer (hold Tab, left top) restarts into the caterina bootloader for flashing. Physical fallback: double-tap the reset pad/button on the Pro Micro.</p>
+      <p><code>Boot</code> on the Fn layer (hold Tab) — left top or right top. Right is master, so right-hand Boot reboots the right directly; left-hand Boot relays to it. To flash the left half, use Bootmagic: hold <code>;</code> while plugging the left USB.</p>
     </div>
   </div>
 
@@ -273,7 +273,7 @@ const layers = [
     id: "fn", label: "Fn", hint: "hold Tab", held: "Tab (left inner thumb)",
     keys: [
       K("Boot", "reset", "fn"), N(), N(), N(), N(),
-      N(), K("F1", "", "fn"), K("F2", "", "fn"), K("F3", "", "fn"), K("F4", "", "fn"),
+      K("Boot", "reset", "fn"), K("F1", "", "fn"), K("F2", "", "fn"), K("F3", "", "fn"), K("F4", "", "fn"),
       K("GUI", "", "mod"), K("Alt", "", "mod"), K("Shift", "", "mod"), K("Ctrl", "", "mod"), N(),
       N(), K("F5", "", "fn"), K("F6", "", "fn"), K("F7", "", "fn"), K("F8", "", "fn"),
       K("Mute", "", "fn"), K("Vol−", "", "fn"), K("Vol+", "", "fn"), K("Stop", "", "fn"), N(),
