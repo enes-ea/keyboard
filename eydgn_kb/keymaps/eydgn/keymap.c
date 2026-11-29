@@ -65,7 +65,7 @@ uint16_t get_tapping_term(uint16_t keycode, keyrecord_t *record) {
         case RSFT_T(KC_T):
         case RALT_T(KC_N):
         case RGUI_T(KC_S):
-            return 175;
+            return 160;
         // Thumb layer keys: only slightly faster.
         case LT(2, KC_ESC):
         case LT(1, KC_SPC):
@@ -75,6 +75,17 @@ uint16_t get_tapping_term(uint16_t keycode, keyrecord_t *record) {
         default:
             return 200;
     }
+}
+
+uint16_t get_flow_tap_term(uint16_t keycode, keyrecord_t *record, uint16_t prev_keycode) {
+    // Space is the Nav layer hold; Flow Tap must not turn it into a tap.
+    if (keycode == LT(1, KC_SPC)) {
+        return 0;
+    }
+    if (is_flow_tap_key(keycode) && is_flow_tap_key(prev_keycode)) {
+        return FLOW_TAP_TERM;
+    }
+    return 0;
 }
 
 uint16_t get_quick_tap_term(uint16_t keycode, keyrecord_t *record) {
