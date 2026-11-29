@@ -1,7 +1,7 @@
 {
-    "keyboard_name": "eydgn_kb",
-    "manufacturer": "eydgn",
-    "maintainer": "eydgn",
+    "keyboard_name": "enes_kb",
+    "manufacturer": "enes",
+    "maintainer": "enes",
     "usb": {
         "vid": "0x444D",
         "pid": "0x3536",

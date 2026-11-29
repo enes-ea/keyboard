@@ -1,4 +1,4 @@
-# eydgn_kb
+# enes_kb
 
 36-key Dvorak split keyboard. Pro Micro controllers, I2C transport. The right half is always master; the left is a TRRS slave.
 
@@ -13,7 +13,7 @@
 ## Build
 
 ```bash
-qmk compile -kb eydgn_kb -km eydgn
+qmk compile -kb enes_kb -km enes
 ```
 
 ## Flashing
@@ -21,7 +21,7 @@ qmk compile -kb eydgn_kb -km eydgn
 The hex is identical for both halves. Plain flash, no split target:
 
 ```bash
-qmk flash -kb eydgn_kb -km eydgn
+qmk flash -kb enes_kb -km enes
 ```
 
 - Regular use: flash the **right** half.
