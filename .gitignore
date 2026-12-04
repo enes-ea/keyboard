@@ -1,0 +1,15 @@
+# QMK build output
+.build/
+*.hex
+*.bin
+*.uf2
+*.elf
+*.map
+
+# Editors and OS
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*~
+*.swp
