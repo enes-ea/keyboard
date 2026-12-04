@@ -2,7 +2,7 @@ QMK ?= qmk
 KB  ?= enes_kb
 KM  ?= enes
 
-.PHONY: all build compile flash lint info
+.PHONY: all build compile flash lint info preview
 
 all: build
 
@@ -17,3 +17,6 @@ lint:
 
 info:
 	$(QMK) info -kb $(KB)
+
+preview:
+	xdg-open enes_kb/layout.html
